@@ -1,26 +1,146 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Brand: violet primary, warm off-white surface, warm near-black text */
+  --background: #FAFAF9;
+  --surface: #FAFAF9;
+  --foreground: #1C1917;
+
+  --card: #FFFFFF;
+  --card-foreground: #1C1917;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1917;
+
+  --primary: #7C3AED;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #F5F4F2;
+  --secondary-foreground: #1C1917;
+
+  --muted: #F5F4F2;
+  --muted-foreground: #78716C;
+
+  --accent: #EDE9FE;
+  --accent-foreground: #5B21B6;
+
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+
+  --warning: #D97706;
+  --warning-foreground: #FFFFFF;
+
+  --success: #16A34A;
+  --success-foreground: #FFFFFF;
+
+  --border: #E7E5E4;
+  --input: #E7E5E4;
+  --ring: #7C3AED;
+
+  --radius: 0.75rem;
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #1C1917;
+  --sidebar-primary: #7C3AED;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EDE9FE;
+  --sidebar-accent-foreground: #5B21B6;
+  --sidebar-border: #E7E5E4;
+  --sidebar-ring: #7C3AED;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Severity chip palette — used by incidents */
+@layer components {
+  .chip-severity-low {
+    @apply bg-emerald-50 text-emerald-700 border border-emerald-200;
+  }
+  .chip-severity-medium {
+    @apply bg-amber-50 text-amber-700 border border-amber-200;
+  }
+  .chip-severity-high {
+    @apply bg-orange-50 text-orange-700 border border-orange-300;
+  }
+  .chip-severity-critical {
+    @apply bg-red-50 text-red-700 border border-red-300;
+  }
+
+  /* Florida med-code chip palette */
+  .chip-code-given {
+    @apply bg-emerald-50 text-emerald-700 border border-emerald-200;
+  }
+  .chip-code-refused,
+  .chip-code-missed {
+    @apply bg-red-50 text-red-700 border border-red-200;
+  }
+  .chip-code-omitted {
+    @apply bg-amber-50 text-amber-700 border border-amber-200;
+  }
+  .chip-code-school,
+  .chip-code-hospital,
+  .chip-code-out_of_home_visit {
+    @apply bg-sky-50 text-sky-700 border border-sky-200;
+  }
+  .chip-code-discontinued {
+    @apply bg-stone-100 text-stone-600 border border-stone-200;
+  }
 }
