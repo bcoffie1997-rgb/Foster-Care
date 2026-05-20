@@ -8,35 +8,48 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Wordmark } from "@/components/app/wordmark";
+import { useStore } from "@/lib/mock/provider";
 
 interface Props {
   title: string;
   subtitle: string;
   cta: string;
   bottom: ReactNode;
+  /** New-user path. If true, clears any demo data and sends them into onboarding. */
+  isSignUp?: boolean;
 }
 
-export function AuthPanel({ title, subtitle, cta, bottom }: Props) {
+export function AuthPanel({ title, subtitle, cta, bottom, isSignUp }: Props) {
   const router = useRouter();
+  const { clearAll } = useStore();
   const [email, setEmail] = useState("");
   const [pending, setPending] = useState(false);
+
+  function goNext() {
+    if (isSignUp) {
+      clearAll();
+      router.push("/onboarding/welcome");
+    } else {
+      router.push("/today");
+    }
+  }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setPending(true);
     toast.info("Auth stub", {
       description:
-        "This is the UI-only preview — Supabase magic links wire in once the backend is connected. Taking you to the app.",
+        "This is the UI-only preview — Supabase magic links wire in once the backend is connected.",
     });
-    setTimeout(() => router.push("/today"), 700);
+    setTimeout(goNext, 600);
   }
 
   function handleGoogle() {
     toast.info("Auth stub", {
       description:
-        "Google OAuth wires in once Supabase is connected. Taking you to the app.",
+        "Google OAuth wires in once Supabase is connected.",
     });
-    setTimeout(() => router.push("/today"), 700);
+    setTimeout(goNext, 600);
   }
 
   return (

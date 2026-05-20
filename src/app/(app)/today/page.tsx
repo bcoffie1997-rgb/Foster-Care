@@ -71,13 +71,13 @@ export default function TodayPage() {
         <h1 className="text-2xl font-semibold tracking-tight">Today</h1>
         <EmptyState
           icon={Users}
-          title="Add your first child"
-          description="Add a child profile to start tracking medications, daily logs, and reports."
+          title="Let's get set up"
+          description="Add a child and pick the medicines they take — about 3 minutes from a phone."
           action={
-            <Button asChild>
-              <Link href="/children/new" className="gap-1.5">
+            <Button asChild size="lg">
+              <Link href="/onboarding/welcome" className="gap-1.5">
                 <Plus className="size-4" />
-                Add a child
+                Start setup
               </Link>
             </Button>
           }

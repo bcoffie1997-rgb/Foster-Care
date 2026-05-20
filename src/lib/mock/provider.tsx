@@ -66,6 +66,10 @@ interface StoreContextValue extends StoreState {
   activeChild: Child | null;
   activeChildren: Child[];
   setActiveChildId: (id: string) => void;
+  /** True when no children have been added — used to decide whether to route into onboarding. */
+  isFirstRun: boolean;
+  /** Update the household name/state during onboarding. */
+  updateHousehold: (patch: Partial<Household>) => void;
 
   // Child mutations
   addChild: (c: Omit<Child, "id" | "household_id" | "archived">) => Child;
@@ -96,8 +100,29 @@ interface StoreContextValue extends StoreState {
   // Reports
   addReport: (r: Omit<Report, "id" | "generated_at">) => Report;
 
+  /** Restore the seed demo (Maya + Jamal). */
   reset: () => void;
+  /** Wipe everything to an empty household — onboarding starts here. */
+  clearAll: () => void;
 }
+
+const EMPTY_HOUSEHOLD: Household = {
+  id: "hh-fresh",
+  owner_user_id: "user-demo",
+  name: "Your household",
+  state: "FL",
+};
+
+const EMPTY_STATE: StoreState = {
+  household: EMPTY_HOUSEHOLD,
+  children: [],
+  medications: [],
+  medLog: [],
+  dailyLogs: [],
+  incidents: [],
+  appointments: [],
+  reports: [],
+};
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
@@ -180,6 +205,8 @@ export function MockDataProvider({ children }: { children: React.ReactNode }) {
     [activeChildren, activeChildId],
   );
 
+  const isFirstRun = state.children.length === 0;
+
   const value: StoreContextValue = useMemo(
     () => ({
       ...state,
@@ -187,6 +214,10 @@ export function MockDataProvider({ children }: { children: React.ReactNode }) {
       activeChild,
       activeChildren,
       setActiveChildId,
+      isFirstRun,
+      updateHousehold: (patch) => {
+        setState((s) => ({ ...s, household: { ...s.household, ...patch } }));
+      },
 
       addChild: (c) => {
         const created: Child = {
@@ -331,8 +362,18 @@ export function MockDataProvider({ children }: { children: React.ReactNode }) {
         setState(INITIAL_STATE);
         setActiveChildIdState(seedChildren[0]?.id ?? null);
       },
+      clearAll: () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(ACTIVE_CHILD_KEY);
+        } catch {
+          // ignore
+        }
+        setState(EMPTY_STATE);
+        setActiveChildIdState(null);
+      },
     }),
-    [state, activeChild, activeChildId, activeChildren, setActiveChildId],
+    [state, activeChild, activeChildId, activeChildren, setActiveChildId, isFirstRun],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

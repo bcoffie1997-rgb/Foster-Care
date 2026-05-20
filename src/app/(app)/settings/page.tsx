@@ -3,10 +3,12 @@
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/mock/provider";
 import { toast } from "sonner";
-import { Trash2, Download } from "lucide-react";
+import { Trash2, Download, RotateCcw, Sparkles } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function SettingsPage() {
-  const { reset, household, children } = useStore();
+  const router = useRouter();
+  const { reset, clearAll, household, children } = useStore();
 
   function handleExport() {
     toast.info("Export coming with the backend", {
@@ -71,21 +73,83 @@ export default function SettingsPage() {
         </div>
       </section>
 
+      <section className="rounded-2xl border border-border bg-card p-5">
+        <h2 className="text-base font-semibold">Demo controls</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          This preview stores everything in your browser only.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-border bg-background p-4">
+            <div className="flex items-center gap-2 text-sm font-semibold">
+              <RotateCcw className="size-4 text-primary" />
+              Reset to demo
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Restores Maya and Jamal with their meds, daily logs, and incidents so
+              you can poke around again.
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-3"
+              onClick={() => {
+                if (confirm("Reset all in-browser data back to the Maya/Jamal demo?")) {
+                  reset();
+                  toast.success("Demo data restored");
+                }
+              }}
+            >
+              Reset to demo
+            </Button>
+          </div>
+          <div className="rounded-xl border border-primary/30 bg-primary/5 p-4">
+            <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+              <Sparkles className="size-4" />
+              Start fresh
+            </div>
+            <p className="mt-1 text-xs text-primary/80">
+              Wipe everything and walk through the new-foster-parent onboarding from
+              scratch — the way a real new user sees it.
+            </p>
+            <Button
+              size="sm"
+              className="mt-3"
+              onClick={() => {
+                if (
+                  confirm(
+                    "Clear all in-browser data and start the onboarding flow from scratch?",
+                  )
+                ) {
+                  clearAll();
+                  toast.success("Cleared. Walking through onboarding.");
+                  router.push("/onboarding/welcome");
+                }
+              }}
+            >
+              Start onboarding
+            </Button>
+          </div>
+        </div>
+      </section>
+
       <section className="rounded-2xl border border-red-200 bg-red-50 p-5">
-        <h2 className="text-base font-semibold text-red-700">Reset demo</h2>
+        <h2 className="text-base font-semibold text-red-700">Delete all data</h2>
         <p className="mt-1 text-sm text-red-700/80">
-          Clears all in-browser data and restores the seed children/medications.
+          Hard clear — no demo seed, no children, nothing. Use this if you want a
+          truly empty slate without going through onboarding.
         </p>
         <Button
           variant="destructive"
           className="mt-4 gap-1.5"
           onClick={() => {
-            reset();
-            toast.success("Demo reset");
+            if (confirm("Permanently clear all in-browser data?")) {
+              clearAll();
+              toast.success("All data cleared");
+            }
           }}
         >
           <Trash2 className="size-4" />
-          Reset demo data
+          Delete everything
         </Button>
       </section>
     </div>

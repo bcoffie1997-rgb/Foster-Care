@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ShieldCheck, Pill, FileText, Calendar } from "lucide-react";
 import { Wordmark } from "@/components/app/wordmark";
 import { Button } from "@/components/ui/button";
+import { DemoCtaButton } from "@/components/app/demo-cta";
 
 export default function MarketingPage() {
   return (
@@ -44,9 +45,7 @@ export default function MarketingPage() {
               <ArrowRight className="size-4" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link href="/today">View the demo</Link>
-          </Button>
+          <DemoCtaButton>View the demo (Maya &amp; Jamal)</DemoCtaButton>
         </div>
         <p className="mt-4 text-xs text-muted-foreground">
           Demo runs entirely in your browser. No real data is sent or stored on a server yet.
